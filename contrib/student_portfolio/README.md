@@ -1,510 +1,375 @@
-# Система Портфолио Студента (Student Portfolio System)
+# Портфолио студента градостроительства
 
-Полнофункциональная система управления портфолио студентов для поступления на работу, построенная на PostgreSQL.
+Современный, адаптивный веб-сайт портфолио для студента градостроительства, созданный с использованием чистого HTML, CSS и JavaScript.
 
-## Описание
+![Portfolio Preview](preview.png)
 
-Эта система предоставляет комплексное решение для хранения и управления информацией о студенческом портфолио, включая:
+## 🌟 Особенности
 
-- Личную информацию студента
-- Образование и академические достижения
-- Опыт работы и стажировки
-- Портфолио проектов
-- Технические и профессиональные навыки
-- Сертификаты и курсы
-- Языковые навыки
-- Профессиональные рекомендации
+### Дизайн
+- ✨ Современный и чистый дизайн
+- 📱 Полностью адаптивный (мобильные устройства, планшеты, десктопы)
+- 🎨 Градиентные цвета и плавные анимации
+- 🖼️ Интерактивное портфолио с фильтрацией
+- 🌙 Оптимизирован для различных размеров экранов
 
-## Основные возможности
+### Функциональность
+- 🎯 Одностраничный сайт с плавной прокруткой
+- 📂 Фильтрация проектов по категориям
+- 🔍 Модальные окна с подробной информацией о проектах
+- 📊 Анимированные индикаторы навыков
+- 📧 Контактная форма
+- 🍔 Адаптивное мобильное меню
 
-### 1. Управление студентами
-- Хранение полной контактной информации
-- Ссылки на социальные сети (LinkedIn, GitHub, Portfolio)
-- Резюме и карьерные цели
-- Автоматические временные метки
-
-### 2. Образование
-- Множественные записи об образовании
-- Поддержка текущего обучения
-- GPA tracking
-- Академические достижения
-
-### 3. Опыт работы
-- Различные типы занятости (Full-time, Part-time, Internship, Contract, Freelance, Volunteer)
-- Детальное описание обязанностей и достижений
-- Использованные технологии
-- Временные рамки с поддержкой текущей работы
-
-### 4. Проекты
-- Подробное описание проектов
-- Множественные ссылки (GitHub, Demo, Документация)
-- Список технологий с поддержкой массивов
-- Ключевые функции и решенные проблемы
-- Галерея изображений проектов
-
-### 5. Навыки
-- Категоризация навыков
-- Уровни владения (Beginner, Intermediate, Advanced, Expert)
-- Отслеживание опыта в годах
-- Уникальность навыков для каждого студента
-
-### 6. Сертификаты
-- Информация об издателе
-- Даты выдачи и истечения
-- Credential ID и ссылки для верификации
-- Полученные навыки
-
-### 7. Языки
-- Уровни владения (Elementary, Limited Working, Professional Working, Full Professional, Native)
-- Обозначение родных языков
-
-### 8. Рекомендации
-- Контактная информация рекомендателей
-- Должность и компания
-- Тип отношений
-
-## Структура базы данных
-
-### Основные таблицы
+## 📁 Структура проекта
 
 ```
-students
-├── student_id (UUID, PK)
-├── first_name, last_name, middle_name
-├── email (unique), phone
-├── address, city, country, postal_code
-├── social_links (linkedin, github, portfolio)
-├── summary, career_objective
-└── timestamps
-
-education
-├── education_id (UUID, PK)
-├── student_id (FK → students)
-├── institution_name, degree, field_of_study
-├── dates (start_date, end_date, is_current)
-├── gpa, max_gpa
-└── achievements (array)
-
-work_experience
-├── experience_id (UUID, PK)
-├── student_id (FK → students)
-├── company_name, position, employment_type
-├── dates (start_date, end_date, is_current)
-├── description
-├── responsibilities (array)
-├── achievements (array)
-└── technologies_used (array)
-
-projects
-├── project_id (UUID, PK)
-├── student_id (FK → students)
-├── title, description, project_type
-├── dates (start_date, end_date, is_ongoing)
-├── urls (project, github, demo)
-├── technologies (array)
-├── role, team_size
-├── key_features (array)
-└── challenges_solved (array)
-
-skills
-├── skill_id (UUID, PK)
-├── student_id (FK → students)
-├── skill_name, skill_category
-├── proficiency_level
-└── years_of_experience
-
-certifications
-├── certification_id (UUID, PK)
-├── student_id (FK → students)
-├── title, issuing_organization
-├── dates (issue_date, expiration_date)
-├── credential_id, credential_url
-└── skills_gained (array)
-
-languages
-├── language_id (UUID, PK)
-├── student_id (FK → students)
-├── language_name
-├── proficiency_level
-└── is_native
-
-references
-├── reference_id (UUID, PK)
-├── student_id (FK → students)
-├── name, position, company
-├── email, phone
-└── relationship
+student_portfolio/
+├── index.html          # Главная страница
+├── css/
+│   └── style.css      # Все стили
+├── js/
+│   └── script.js      # JavaScript функциональность
+├── images/            # Папка для изображений проектов
+├── projects/          # Дополнительные файлы проектов
+└── README.md          # Документация
 ```
 
-## Установка и использование
+## 🚀 Быстрый старт
 
-### Предварительные требования
+### Вариант 1: Локальный запуск
 
-- PostgreSQL 12 или выше
-- Расширение uuid-ossp
-
-### Шаг 1: Создание базы данных
-
-```sql
-CREATE DATABASE student_portfolio;
-\c student_portfolio
-```
-
-### Шаг 2: Запуск схемы
-
+1. Клонируйте репозиторий или скачайте файлы:
 ```bash
-psql -d student_portfolio -f schema.sql
+git clone [repository-url]
+cd student_portfolio
 ```
 
-### Шаг 3: Загрузка примеров данных (опционально)
+2. Откройте `index.html` в браузере:
+   - Двойной клик по файлу
+   - Или через браузер: File → Open File → index.html
 
+### Вариант 2: Локальный сервер
+
+Для корректной работы рекомендуется использовать локальный сервер:
+
+**С помощью Python:**
 ```bash
-psql -d student_portfolio -f sample_data.sql
+# Python 3
+python -m http.server 8000
+
+# Python 2
+python -m SimpleHTTPServer 8000
 ```
 
-## Примеры использования
-
-### 1. Получить полное портфолио студента
-
-```sql
-SELECT get_student_profile('550e8400-e29b-41d4-a716-446655440001'::uuid);
+**С помощью Node.js (http-server):**
+```bash
+npm install -g http-server
+http-server
 ```
 
-Эта функция возвращает полный профиль студента в формате JSON, включая все связанные данные.
-
-### 2. Просмотр сводки по всем студентам
-
-```sql
-SELECT * FROM v_student_portfolio
-ORDER BY created_at DESC;
+**С помощью PHP:**
+```bash
+php -S localhost:8000
 ```
 
-### 3. Поиск студентов по навыкам
+Затем откройте браузер и перейдите по адресу: `http://localhost:8000`
 
-```sql
-SELECT DISTINCT
-    s.first_name,
-    s.last_name,
-    s.email,
-    sk.skill_name,
-    sk.proficiency_level
-FROM students s
-JOIN skills sk ON s.student_id = sk.student_id
-WHERE sk.skill_name ILIKE '%React%'
-ORDER BY sk.proficiency_level DESC;
+### Вариант 3: VS Code Live Server
+
+1. Установите расширение "Live Server" в VS Code
+2. Откройте проект в VS Code
+3. Правый клик на `index.html` → "Open with Live Server"
+
+## 🎨 Персонализация
+
+### 1. Изменение личной информации
+
+Откройте `index.html` и отредактируйте:
+
+```html
+<!-- Hero Section -->
+<h1 class="hero-title">Ваше Имя</h1>
+<p class="hero-subtitle">Ваша специальность</p>
+<p class="hero-description">Ваше описание</p>
+
+<!-- About Section -->
+<!-- Измените текст в секции "О себе" -->
+
+<!-- Contact Section -->
+<!-- Обновите контактную информацию -->
 ```
 
-### 4. Найти студентов с наибольшим количеством проектов
+### 2. Изменение цветовой схемы
 
-```sql
-SELECT
-    s.first_name,
-    s.last_name,
-    COUNT(p.project_id) as project_count
-FROM students s
-LEFT JOIN projects p ON s.student_id = p.student_id
-GROUP BY s.student_id, s.first_name, s.last_name
-ORDER BY project_count DESC;
+Откройте `css/style.css` и измените CSS переменные:
+
+```css
+:root {
+    --primary-color: #2c3e50;      /* Основной цвет */
+    --secondary-color: #3498db;    /* Вторичный цвет */
+    --accent-color: #e74c3c;       /* Акцентный цвет */
+    --text-dark: #2c3e50;          /* Цвет текста */
+    --text-light: #7f8c8d;         /* Светлый текст */
+}
 ```
 
-### 5. Поиск студентов по сертификатам
+### 3. Добавление своих проектов
 
-```sql
-SELECT
-    s.first_name,
-    s.last_name,
-    c.title,
-    c.issuing_organization,
-    c.issue_date
-FROM students s
-JOIN certifications c ON s.student_id = c.student_id
-WHERE c.title ILIKE '%AWS%'
-   OR c.title ILIKE '%TensorFlow%'
-ORDER BY c.issue_date DESC;
+#### В HTML (index.html):
+
+```html
+<div class="portfolio-item" data-category="urban">
+    <div class="portfolio-image">
+        <img src="images/your-project.jpg" alt="Название проекта">
+        <div class="portfolio-overlay">
+            <h3>Название проекта</h3>
+            <p>Описание</p>
+            <a href="#" class="view-project" data-project="7">
+                <i class="fas fa-eye"></i> Подробнее
+            </a>
+        </div>
+    </div>
+    <div class="portfolio-info">
+        <h4>Название проекта</h4>
+        <p class="project-type">Категория | Год</p>
+    </div>
+</div>
 ```
 
-### 6. Добавление нового студента
-
-```sql
-INSERT INTO students (
-    first_name,
-    last_name,
-    email,
-    phone,
-    summary
-) VALUES (
-    'Александр',
-    'Иванов',
-    'alexander.ivanov@email.com',
-    '+7-999-888-7766',
-    'Мотивированный студент с интересом к backend разработке'
-) RETURNING student_id;
-```
-
-### 7. Добавление проекта для студента
-
-```sql
-INSERT INTO projects (
-    student_id,
-    title,
-    description,
-    technologies,
-    github_url,
-    demo_url
-) VALUES (
-    '550e8400-e29b-41d4-a716-446655440001'::uuid,
-    'Blog Platform',
-    'Современная платформа для блоггинга с markdown поддержкой',
-    ARRAY['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma'],
-    'https://github.com/username/blog-platform',
-    'https://blog-platform-demo.vercel.app'
-);
-```
-
-### 8. Добавление навыков
-
-```sql
-INSERT INTO skills (
-    student_id,
-    skill_name,
-    skill_category,
-    proficiency_level,
-    years_of_experience
-) VALUES
-    ('550e8400-e29b-41d4-a716-446655440001'::uuid, 'GraphQL', 'Backend Technologies', 'Intermediate', 1.5),
-    ('550e8400-e29b-41d4-a716-446655440001'::uuid, 'Next.js', 'Frontend Frameworks', 'Advanced', 2.0);
-```
-
-### 9. Найти студентов с опытом работы в определенной компании
-
-```sql
-SELECT DISTINCT
-    s.first_name,
-    s.last_name,
-    s.email,
-    w.company_name,
-    w.position,
-    w.start_date,
-    w.end_date
-FROM students s
-JOIN work_experience w ON s.student_id = w.student_id
-WHERE w.company_name ILIKE '%Яндекс%'
-ORDER BY w.start_date DESC;
-```
-
-### 10. Получить студентов, владеющих несколькими языками
-
-```sql
-SELECT
-    s.first_name,
-    s.last_name,
-    COUNT(l.language_id) as language_count,
-    array_agg(l.language_name) as languages
-FROM students s
-JOIN languages l ON s.student_id = l.student_id
-GROUP BY s.student_id, s.first_name, s.last_name
-HAVING COUNT(l.language_id) >= 2
-ORDER BY language_count DESC;
-```
-
-## Дополнительные возможности
-
-### Автоматические триггеры
-
-Система включает автоматические триггеры для обновления поля `updated_at` во всех основных таблицах при каждом изменении записи.
-
-### Валидация данных
-
-- Email валидация через CHECK constraints
-- Валидация дат (end_date >= start_date)
-- Валидация GPA (0 <= gpa <= max_gpa)
-- Валидация типов занятости
-- Валидация уровней владения навыками и языками
-
-### Индексы
-
-Система включает оптимизированные индексы для:
-- Быстрого поиска по email
-- Эффективных JOIN операций
-- GIN индекс для поиска по массивам технологий
-- Индексы по датам для временных запросов
-
-## API интеграция
-
-Полученные JSON данные из функции `get_student_profile()` можно легко интегрировать с:
-
-- REST API (Express.js, FastAPI, Django)
-- GraphQL сервисы
-- Frontend приложения (React, Vue, Angular)
-- Мобильные приложения
-- PDF генераторы резюме
-
-## Примеры использования в приложениях
-
-### Node.js / Express.js
+#### В JavaScript (js/script.js):
 
 ```javascript
-const { Pool } = require('pg');
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL
+const projects = {
+    7: {
+        title: 'Ваш новый проект',
+        category: 'Категория',
+        year: '2024',
+        description: 'Описание проекта...',
+        challenge: 'Задача проекта...',
+        solution: 'Решение...',
+        features: [
+            'Особенность 1',
+            'Особенность 2'
+        ],
+        tools: 'Список инструментов'
+    }
+};
+```
+
+### 4. Добавление изображений
+
+1. Поместите изображения в папку `images/`
+2. Обновите пути в HTML:
+
+```html
+<img src="images/your-image.jpg" alt="Description">
+```
+
+Рекомендуемые размеры:
+- Изображения проектов: 800x600px
+- Фото профиля: 400x400px
+- Оптимизируйте изображения перед загрузкой (используйте tinypng.com)
+
+### 5. Обновление навыков
+
+В `index.html` найдите секцию Skills и измените:
+
+```html
+<div class="skill-item">
+    <div class="skill-header">
+        <span>Название навыка</span>
+        <span>90%</span>
+    </div>
+    <div class="skill-bar">
+        <div class="skill-progress" style="width: 90%"></div>
+    </div>
+</div>
+```
+
+### 6. Изменение социальных ссылок
+
+```html
+<div class="social-links">
+    <a href="https://linkedin.com/in/your-profile" class="social-link">
+        <i class="fab fa-linkedin"></i>
+    </a>
+    <a href="https://behance.net/your-profile" class="social-link">
+        <i class="fab fa-behance"></i>
+    </a>
+    <!-- Добавьте свои ссылки -->
+</div>
+```
+
+## 📧 Настройка контактной формы
+
+Текущая форма использует простой JavaScript alert. Для реальной отправки email:
+
+### Вариант 1: EmailJS (бесплатно)
+
+1. Зарегистрируйтесь на [EmailJS](https://www.emailjs.com/)
+2. Добавьте в `index.html` перед закрывающим `</body>`:
+
+```html
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script>
+    emailjs.init("YOUR_USER_ID");
+</script>
+```
+
+3. Обновите обработчик формы в `js/script.js`:
+
+```javascript
+contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+        from_name: document.getElementById('name').value,
+        from_email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+    }).then(() => {
+        alert('Сообщение отправлено!');
+        contactForm.reset();
+    });
 });
-
-app.get('/api/students/:id/portfolio', async (req, res) => {
-  try {
-    const { id } = req.params;
-    const result = await pool.query(
-      'SELECT get_student_profile($1)',
-      [id]
-    );
-    res.json(result.rows[0].get_student_profile);
-  } catch (error) {
-    res.status(500).json({ error: error.message });
-  }
-});
 ```
 
-### Python / FastAPI
+### Вариант 2: Formspree (бесплатно)
 
-```python
-from fastapi import FastAPI
-import asyncpg
-import json
+Измените форму в `index.html`:
 
-app = FastAPI()
-
-@app.get("/api/students/{student_id}/portfolio")
-async def get_portfolio(student_id: str):
-    conn = await asyncpg.connect(DATABASE_URL)
-    try:
-        result = await conn.fetchval(
-            'SELECT get_student_profile($1)',
-            student_id
-        )
-        return json.loads(result)
-    finally:
-        await conn.close()
+```html
+<form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="contact-form">
+    <!-- форма остается без изменений -->
+</form>
 ```
 
-## Расширение системы
+### Вариант 3: Backend API
 
-### Возможные дополнения
+Создайте собственный backend на Node.js, PHP или другом языке.
 
-1. **Система достижений и наград**
-   - Хакатоны
-   - Олимпиады
-   - Конкурсы
+## 🌐 Деплой (Публикация)
 
-2. **Публикации и статьи**
-   - Научные публикации
-   - Блог посты
-   - Технические статьи
+### GitHub Pages (бесплатно)
 
-3. **Волонтерская деятельность**
-   - Организации
-   - Проекты
-   - Роли
+1. Создайте репозиторий на GitHub
+2. Загрузите все файлы
+3. Settings → Pages → Source: main branch
+4. Сайт будет доступен по адресу: `https://username.github.io/repository-name`
 
-4. **Хобби и интересы**
-   - Личные интересы
-   - Внеучебная деятельность
+### Netlify (бесплатно)
 
-5. **Система оценок и отзывов**
-   - Отзывы от работодателей
-   - Peer reviews
-   - Рейтинговая система
+1. Зарегистрируйтесь на [Netlify](https://www.netlify.com/)
+2. Перетащите папку проекта в Netlify
+3. Получите бесплатный домен или привяжите свой
 
-## Безопасность
+### Vercel (бесплатно)
 
-### Рекомендации
+1. Зарегистрируйтесь на [Vercel](https://vercel.com/)
+2. Импортируйте проект из GitHub
+3. Автоматический деплой при каждом коммите
 
-1. Используйте prepared statements для предотвращения SQL injection
-2. Реализуйте Row Level Security (RLS) для multi-tenant приложений
-3. Шифруйте чувствительные данные (адреса, телефоны)
-4. Используйте SSL/TLS для подключений к БД
-5. Регулярно создавайте резервные копии
+## 🔧 Технологии
 
-### Пример настройки Row Level Security
+- **HTML5** - структура
+- **CSS3** - стилизация и анимации
+- **JavaScript (ES6)** - интерактивность
+- **Font Awesome** - иконки
 
-```sql
-ALTER TABLE students ENABLE ROW LEVEL SECURITY;
+## 📱 Адаптивность
 
-CREATE POLICY student_access ON students
-  FOR ALL
-  USING (student_id = current_user_id());
+Сайт оптимизирован для:
+- 📱 Мобильные устройства (< 480px)
+- 📱 Планшеты (481px - 768px)
+- 💻 Десктопы (> 768px)
+
+## ⚡ Оптимизация
+
+### Производительность
+
+- Минимизируйте CSS и JS файлы для production
+- Используйте сжатые изображения (WebP формат)
+- Включите кэширование на сервере
+- Используйте CDN для библиотек
+
+### SEO
+
+Добавьте в `<head>` section:
+
+```html
+<!-- Meta Tags -->
+<meta name="description" content="Ваше описание">
+<meta name="keywords" content="градостроительство, портфолио, архитектура">
+<meta name="author" content="Ваше имя">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Ваше имя - Портфолио">
+<meta property="og:description" content="Описание">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:url" content="https://your-domain.com">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ваше имя - Портфолио">
+<meta name="twitter:description" content="Описание">
+<meta name="twitter:image" content="preview.jpg">
 ```
 
-## Производительность
+## 🐛 Известные проблемы и решения
 
-### Оптимизация запросов
+### Проблема: Иконки Font Awesome не загружаются
 
-1. Используйте представление `v_student_portfolio` для быстрых сводок
-2. Применяйте EXPLAIN ANALYZE для анализа медленных запросов
-3. Используйте индексы для часто запрашиваемых полей
-4. Рассмотрите партиционирование для больших датасетов
+**Решение:** Проверьте интернет-соединение или скачайте Font Awesome локально.
 
-### Пример оптимизированного запроса
+### Проблема: Анимации не работают на мобильных
 
-```sql
--- Вместо множественных подзапросов
-EXPLAIN ANALYZE
-SELECT get_student_profile('550e8400-e29b-41d4-a716-446655440001'::uuid);
-```
+**Решение:** Это может быть связано с производительностью устройства. Рассмотрите упрощение анимаций для мобильных.
 
-## Резервное копирование
+## 📝 Лицензия
 
-### Создание backup
+Этот проект создан в образовательных целях и может быть свободно использован и модифицирован.
 
-```bash
-pg_dump -U postgres -d student_portfolio -F c -f student_portfolio_backup.dump
-```
+## 🤝 Содействие
 
-### Восстановление из backup
+Если вы хотите улучшить этот проект:
 
-```bash
-pg_restore -U postgres -d student_portfolio_new -F c student_portfolio_backup.dump
-```
+1. Fork репозиторий
+2. Создайте ветку для новой функции
+3. Сделайте commit изменений
+4. Создайте Pull Request
 
-## Миграции
+## 📞 Поддержка
 
-### Добавление нового поля
+Если у вас возникли вопросы:
+- Создайте Issue в репозитории
+- Напишите на email: anna.arkhitektova@email.com
 
-```sql
--- Добавить поле "website" в таблицу students
-ALTER TABLE students
-ADD COLUMN website TEXT;
+## 🎓 Использование в образовательных целях
 
--- Добавить индекс если нужно
-CREATE INDEX idx_students_website ON students(website);
-```
+Этот проект отлично подходит для:
+- Студентов архитектуры и градостроительства
+- Дизайнеров городской среды
+- Ландшафтных архитекторов
+- Урбанистов
 
-### Добавление новой таблицы
+## 🔄 История версий
 
-```sql
--- Таблица для хобби и интересов
-CREATE TABLE hobbies (
-    hobby_id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
-    student_id UUID NOT NULL REFERENCES students(student_id) ON DELETE CASCADE,
-    hobby_name VARCHAR(200) NOT NULL,
-    description TEXT,
-    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
-);
+### v1.0.0 (2024)
+- Первый релиз
+- 6 примеров проектов
+- Адаптивный дизайн
+- Фильтрация портфолио
+- Контактная форма
 
-CREATE INDEX idx_hobbies_student_id ON hobbies(student_id);
-```
+## 📚 Дополнительные ресурсы
 
-## Поддержка и контрибьюция
+- [Font Awesome Icons](https://fontawesome.com/icons)
+- [CSS Gradient Generator](https://cssgradient.io/)
+- [Color Palette Generator](https://coolors.co/)
+- [Image Optimization](https://tinypng.com/)
+- [HTML5 Boilerplate](https://html5boilerplate.com/)
 
-Для вопросов и предложений по улучшению системы, пожалуйста:
+---
 
-1. Создайте issue с описанием проблемы/предложения
-2. Предложите pull request с улучшениями
-3. Обновите документацию при добавлении новых функций
-
-## Лицензия
-
-MIT License
-
-## Автор
-
-Student Portfolio System v1.0
-Разработано для помощи студентам в создании профессиональных портфолио
+Создано с ❤️ для студентов градостроительства

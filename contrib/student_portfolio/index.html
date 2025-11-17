@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио студента градостроительства - проекты городского планирования и развития">
+    <title>Анна Архитектова - Портфолио Градостроителя</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>АА</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Главная</a></li>
+                <li><a href="#about" class="nav-link">О себе</a></li>
+                <li><a href="#portfolio" class="nav-link">Портфолио</a></li>
+                <li><a href="#skills" class="nav-link">Навыки</a></li>
+                <li><a href="#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Анна Архитектова</h1>
+                <p class="hero-subtitle">Студент градостроительства</p>
+                <p class="hero-description">
+                    Создаю устойчивые и комфортные городские пространства для людей
+                </p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn btn-primary">Смотреть проекты</a>
+                    <a href="#contact" class="btn btn-secondary">Связаться</a>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <a href="#about">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">О себе</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="image-placeholder">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>Привет! Я Анна</h3>
+                    <p>
+                        Студентка 4 курса факультета градостроительства Московского архитектурного института.
+                        Увлечена созданием устойчивых городских пространств, которые улучшают качество жизни людей.
+                    </p>
+                    <p>
+                        Мои интересы включают урбанистику, экологическое проектирование, общественные пространства
+                        и умные города. Стремлюсь применять инновационные подходы к городскому планированию,
+                        учитывая социальные, экономические и экологические аспекты.
+                    </p>
+
+                    <div class="education">
+                        <h4><i class="fas fa-graduation-cap"></i> Образование</h4>
+                        <div class="education-item">
+                            <h5>Московский архитектурный институт (МАрхИ)</h5>
+                            <p class="education-degree">Бакалавр градостроительства</p>
+                            <p class="education-date">2021 - 2025 (ожидается)</p>
+                            <p class="education-gpa">Средний балл: 4.8/5.0</p>
+                        </div>
+                    </div>
+
+                    <div class="achievements">
+                        <h4><i class="fas fa-trophy"></i> Достижения</h4>
+                        <ul>
+                            <li>Победитель конкурса «Город будущего» 2023</li>
+                            <li>Диплом 2 степени на международном конкурсе студенческих работ Urban Vision 2024</li>
+                            <li>Участник программы стажировок в Московском комитете по архитектуре</li>
+                            <li>Публикация в журнале «Урбанистика и архитектура»</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Портфолио проектов</h2>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">Избранные проекты по городскому планированию и дизайну</p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">Все проекты</button>
+                <button class="filter-btn" data-filter="urban">Городское планирование</button>
+                <button class="filter-btn" data-filter="landscape">Ландшафт</button>
+                <button class="filter-btn" data-filter="public">Общественные пространства</button>
+                <button class="filter-btn" data-filter="concept">Концепции</button>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid">
+                <!-- Project 1 -->
+                <div class="portfolio-item" data-category="urban concept">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-city"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <h3>Реконструкция исторического района</h3>
+                            <p>Градостроительная концепция</p>
+                            <a href="#" class="view-project" data-project="1">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Реконструкция исторического района</h4>
+                        <p class="project-type">Городское планирование | 2024</p>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="portfolio-item" data-category="public landscape">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <h3>Парк «Зелёный коридор»</h3>
+                            <p>Ландшафтный дизайн</p>
+                            <a href="#" class="view-project" data-project="2">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Парк «Зелёный коридор»</h4>
+                        <p class="project-type">Общественное пространство | 2024</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="portfolio-item" data-category="urban">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <h3>Транспортный хаб «Северный»</h3>
+                            <p>Инфраструктурное планирование</p>
+                            <a href="#" class="view-project" data-project="3">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Транспортный хаб «Северный»</h4>
+                        <p class="project-type">Городское планирование | 2023</p>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="portfolio-item" data-category="public">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <h3>Набережная «Речная жизнь»</h3>
+                            <p>Благоустройство</p>
+                            <a href="#" class="view-project" data-project="4">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Набережная «Речная жизнь»</h4>
+                        <p class="project-type">Общественное пространство | 2023</p>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="portfolio-item" data-category="concept">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <h3>Умный район будущего</h3>
+                            <p>Концептуальный проект</p>
+                            <a href="#" class="view-project" data-project="5">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Умный район будущего</h4>
+                        <p class="project-type">Концепция Smart City | 2024</p>
+                    </div>
+                </div>
+
+                <!-- Project 6 -->
+                <div class="portfolio-item" data-category="urban landscape">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-road"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <h3>Пешеходная зона центра</h3>
+                            <p>Редевелопмент</p>
+                            <a href="#" class="view-project" data-project="6">
+                                <i class="fas fa-eye"></i> Подробнее
+                            </a>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Пешеходная зона центра</h4>
+                        <p class="project-type">Городское планирование | 2023</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Навыки и компетенции</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="skills-content">
+                <!-- Software Skills -->
+                <div class="skills-category">
+                    <h3><i class="fas fa-laptop-code"></i> Программное обеспечение</h3>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>AutoCAD</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>SketchUp</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>ArcGIS / QGIS</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Adobe Photoshop / Illustrator</span>
+                            <span>88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 88%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Rhino 3D</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Lumion / V-Ray</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Skills -->
+                <div class="skills-category">
+                    <h3><i class="fas fa-briefcase"></i> Профессиональные компетенции</h3>
+                    <div class="competency-grid">
+                        <div class="competency-item">
+                            <div class="competency-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h4>Городское планирование</h4>
+                            <p>Генпланы, зонирование, транспортное планирование</p>
+                        </div>
+                        <div class="competency-item">
+                            <div class="competency-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h4>Устойчивое развитие</h4>
+                            <p>Экологические решения, зелёная инфраструктура</p>
+                        </div>
+                        <div class="competency-item">
+                            <div class="competency-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Анализ данных</h4>
+                            <p>ГИС-анализ, демографические исследования</p>
+                        </div>
+                        <div class="competency-item">
+                            <div class="competency-icon">
+                                <i class="fas fa-pencil-ruler"></i>
+                            </div>
+                            <h4>Концептуальный дизайн</h4>
+                            <p>Разработка визуальных концепций и мастер-планов</p>
+                        </div>
+                        <div class="competency-item">
+                            <div class="competency-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h4>Коммуникации</h4>
+                            <p>Презентации, работа с заказчиками</p>
+                        </div>
+                        <div class="competency-item">
+                            <div class="competency-icon">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h4>Проектное управление</h4>
+                            <p>Планирование, координация, соблюдение сроков</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Свяжитесь со мной</h2>
+                <div class="title-underline"></div>
+                <p class="section-subtitle">Открыта для сотрудничества и новых возможностей</p>
+            </div>
+
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <p>anna.arkhitektova@email.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Телефон</h4>
+                            <p>+7 (999) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Местоположение</h4>
+                            <p>Москва, Россия</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>LinkedIn</h4>
+                            <p>linkedin.com/in/anna-arkhitektova</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="subject" name="subject" placeholder="Тема" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="message" name="message" rows="6" placeholder="Ваше сообщение" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Отправить сообщение
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-text">
+                    <p>&copy; 2024 Анна Архитектова. Все права защищены.</p>
+                    <p>Создавая города для людей</p>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Project Details -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody">
+                <!-- Project details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
